@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Винаходи українців у IT-галузі</title>
+  <style>
+    :root{
+      --text:#202124;
+      --muted:#5f6368;
+      --line:#dadce0;
+      --bg:#f8f9fa;
+      --card:#ffffff;
+      --blue:#1a73e8;
+      --hero:#31434f;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.65;
+    }
+    a{text-decoration:none;color:inherit}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(255,255,255,.96);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(8px);
+    }
+    .topbar-inner{
+      max-width:1120px;
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .brand{
+      font-size:1.05rem;
+      font-weight:700;
+      color:#3c4043;
+      white-space:nowrap;
+    }
+    .nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      color:#3c4043;
+      font-size:.95rem;
+    }
+    .nav a:hover{color:var(--blue)}
+    .hero{
+      min-height:430px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      background:
+        linear-gradient(rgba(36,49,58,.66), rgba(36,49,58,.66)),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    }
+    .hero-inner{
+      max-width:900px;
+      padding:40px 20px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(2.7rem, 6vw, 5rem);
+      line-height:1.05;
+      font-weight:400;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:18px auto 0;
+      max-width:720px;
+      font-size:1.08rem;
+      color:rgba(255,255,255,.95);
+    }
+    .wrap{
+      max-width:1120px;
+      margin:0 auto;
+      padding:42px 18px 70px;
+    }
+    .intro{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:26px;
+      margin-bottom:26px;
+    }
+    .section-title{
+      margin:0 0 12px;
+      font-size:2rem;
+      font-weight:400;
+      color:#202124;
+    }
+    .lead{
+      margin:0 0 10px;
+      color:#3c4043;
+      font-size:1rem;
+    }
+    .video-box{
+      margin:28px 0 40px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#000;
+    }
+    .video-box iframe{
+      display:block;
+      width:100%;
+      aspect-ratio:16/9;
+      border:0;
+    }
+    .block{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:26px;
+      align-items:center;
+      margin:0 0 34px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+    }
+    .block.reverse{
+      grid-template-columns:1fr 1.1fr;
+    }
+    .block img{
+      width:100%;
+      height:100%;
+      min-height:320px;
+      object-fit:cover;
+      display:block;
+    }
+    .content{
+      padding:28px;
+    }
+    .eyebrow{
+      display:inline-block;
+      font-size:.85rem;
+      font-weight:700;
+      color:var(--blue);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+    .content h2{
+      margin:0 0 14px;
+      font-size:2rem;
+      line-height:1.15;
+      font-weight:400;
+    }
+    .content p{
+      margin:0 0 12px;
+      color:#3c4043;
+    }
+    .sources{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid #eceff1;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .sources a{
+      color:var(--blue);
+      text-decoration:underline;
+    }
+    .mini-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px;
+      margin:36px 0 0;
+    }
+    .mini-card{
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:24px;
+      background:#fff;
+    }
+    .mini-card h3{
+      margin:0 0 12px;
+      font-size:1.6rem;
+      font-weight:400;
+    }
+    .footer{
+      margin-top:46px;
+      border-top:1px solid var(--line);
+      background:#f8f9fa;
+    }
+    .footer-inner{
+      max-width:1120px;
+      margin:0 auto;
+      padding:24px 18px 36px;
+      color:#3c4043;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+    @media (max-width:900px){
+      .block,.block.reverse{
+        grid-template-columns:1fr;
+      }
+      .mini-grid{
+        grid-template-columns:1fr;
+      }
+      .block img{
+        min-height:240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Винаходи українців у IT-галузі</div>
+      <nav class="nav">
+        <a href="#golovna">Головна</a>
+        <a href="#komp">Комп’ютери</a>
+        <a href="#soft">Програмне забезпечення</a>
+        <a href="#diia">Держава в смартфоні</a>
+        <a href="#ai">Штучний інтелект</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="golovna">
+    <div class="hero-inner">
+      <h1>Винаходи українців<br>у IT-галузі</h1>
+      <p>Українські науковці, винахідники та розробники зробили важливий внесок у розвиток комп’ютерів, мов програмування, цифрових сервісів і штучного інтелекту.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="intro">
+      <h2 class="section-title">Головна</h2>
+      <p class="lead">Сьогодні світове ІТ-співтовариство з повагою згадує імена українських науковців, які зробили значний внесок у розвиток інформаційних технологій. Їхні винаходи та розробки стали невід'ємною частиною сучасного цифрового світу.</p>
+      <p class="lead">Відправимося в подорож крізь час, щоб познайомитися з деякими з них, починаючи з глибин ХХ століття, де зароджувалися основи комп'ютерних технологій, і сягаючи вершин сучасних інновацій.</p>
+      <p class="lead">Видатні українські ІТ-фахівці своїми знаннями, талантом і наполегливістю змінюють світ на краще. Їхній внесок у розвиток інформаційних технологій неоціненний, і ми пишаємося тим, що вони — наші співвітчизники.</p>
+    </section>
+
+    <section id="video">
+      <h2 class="section-title">Відео: Історії українського IT</h2>
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/PG8QoaTG1kc" title="Історії українського IT" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="block" id="komp">
+      <img src="https://imglife.pravda.com.ua/images/doc/b/2/b2b96ff-0new-kyiv-34x14.jpg" alt="МЕОМ">
+      <div class="content">
+        <div class="eyebrow">Комп’ютери та комп’ютерні мережі</div>
+        <h2>Сергій Лєбєдєв, Любомир Романків, Віктор Глушков</h2>
+        <p>У 1951 році у Феофанії, під Києвом, Сергій Лєбєдєв та його команда створили один з перших у Європі цифрових комп’ютерів.</p>
+        <p>Мала електронна обчислювальна машина (МЕОМ) займала 60 кв.м і працювала з небаченою на той час швидкістю — 3000 операцій за хвилину. МЕОМ навіть «здавала іспити» комісії Академії наук, бо машинному інтелекту не довіряли.</p>
+        <p>Любомир Романків, працюючи в компанії IBM, винайшов метод виготовлення тонкоплівкових мікроголовок для запису інформації. Саме завдяки цій технології у 1969 році змогли з’явитися жорсткі диски для комп’ютерів.</p>
+        <p>Головний кібернетик України Віктор Глушков у 1964 році створив електронну систему обміну економічною інформацією, яка могла стати першою всесвітньою павутиною.</p>
+        <div class="sources">
+          Джерела:
+          <a href="https://life.pravda.com.ua/society/2019/11/23/239002/" target="_blank">Українська правда</a>,
+          <a href="https://cityhost.ua/uk/blog/izobreteniya-ukraincev-v-it-otrasli.html" target="_blank">СітіХост</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reverse" id="soft">
+      <div class="content">
+        <div class="eyebrow">Програмне забезпечення</div>
+        <h2>Катерина Ющенко</h2>
+        <p>Першу мову програмування високого рівня для комп’ютера створила українка Катерина Ющенко.</p>
+        <p>Вона розробила її у 1955 році і назвала «Адресною мовою програмування». Завдяки їй можна було писати програми, які не залежали від місця у пам’яті комп’ютера.</p>
+        <p>Адресну мову використовували на всіх вітчизняних комп‘ютерах першого покоління «Дніпро», «Київ», М20, «Урал», «Мінськ».</p>
+        <p>Мови програмування Fortran, Cobol і Algol з’явилися на кілька років пізніше.</p>
+        <p>Катерина Ющенко активно працювала над стандартизацією мов програмування КОБОЛ, ФОРТРАН-2, АЛГАМС, АЛГОЛ-68, АДА, ФОРТРАН-77, Паскаль, ПЛ/1, Сі.</p>
+        <div class="sources">
+          Джерело:
+          <a href="https://se.khai.edu/zhinky-v-it/" target="_blank">Кафедра інженерії програмного забезпечення ХАІ</a>
+        </div>
+      </div>
+      <img src="https://se.khai.edu/wp-content/uploads/2021/03/Yushchenko2019_1.jpg" alt="Катерина Ющенко">
+    </section>
+
+    <section class="block" id="diia">
+      <img src="https://naglyad.org/wp-content/uploads/2020/02/diia_ua.png" alt="Дія">
+      <div class="content">
+        <div class="eyebrow">Держава в смартфоні</div>
+        <h2>Дія</h2>
+        <p>Держава у смартфоні — це не перспектива далекого майбутнього, а нова реальність. Дія посіла важливе місце в життях українців: застосунком користується понад 20 мільйонів громадян.</p>
+        <p>Україна стала першою країною у світі, яка узаконила електронні паспорти й прирівняла їх до паперових.</p>
+        <p>Зміна місця реєстрації онлайн, податкова в декілька кліків, електронні петиції, е-підпис у смартфоні, автоматична реєстрація ФОП і ще багато революційних для України та світу послуг уже доступні на порталі та в застосунку Дія.</p>
+        <p>Дія кардинально змінила філософію відносин держави та громадян. Завдяки застосунку держава перетворилася на зручний сервіс, з яким кожен може взаємодіяти у кілька кліків, не виходячи з дому.</p>
+        <div class="sources">
+          Джерело:
+          <a href="https://www.kmu.gov.ua/news/derzhava-u-smartfoni-diieiu-korystuietsia-ponad-20-milioniv-ukraintsiv" target="_blank">Урядовий портал</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mini-grid" id="ai">
+      <article class="mini-card">
+        <div class="eyebrow">Штучний інтелект</div>
+        <h3>Єгор Анчишкін</h3>
+        <p>Єгор Анчишкін — розробник технології розпізнавання облич.</p>
+        <p>Ми вже звикли до функції розпізнавання облич та предметів на мобільних телефонах, але навряд чи багато українців знає, що її розробив наш земляк Єгор Анчишкін.</p>
+        <p>У 2012 році Анчишкін продав свій стартап компанії Google за 35 мільйонів доларів, що стало угодою року в українському IT.</p>
+        <div class="sources">
+          Джерело:
+          <a href="https://cityhost.ua/uk/blog/izobreteniya-ukraincev-v-it-otrasli.html" target="_blank">СітіХост</a>
+        </div>
+      </article>
+
+      <article class="mini-card">
+        <div class="eyebrow">Штучний інтелект</div>
+        <h3>Grammarly</h3>
+        <p>У 2009 році українці Макс Литвин, Алекс Шевченко та Дмитро Лідер заснували Grammarly — онлайн-платформу на основі штучного інтелекту для допомоги у спілкуванні англійською мовою.</p>
+        <p>Grammarly пропонує інтуїтивно зрозумілий інтерфейс у режимі реального часу та підвищує якість письмового спілкування.</p>
+        <div class="sources">
+          Джерела:
+          <a href="https://www.grammarly.com/about" target="_blank">Grammarly</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Розробник сайту: Подлєсних</div>
+      <div>8-Б клас</div>
+    </div>
+  </footer>
+</body>
+</html>
